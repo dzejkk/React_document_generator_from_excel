@@ -7,6 +7,7 @@ const ExcelUploader = ({ onDataExtracted, isLoading, setIsLoading }) => {
   const [isDragOver, setIsDragOver] = useState(false);
   const [error, setError] = useState("");
   const [fileName, setFileName] = useState("");
+  const [row, setRow] = useState(1);
 
   // Parse Excel file and extract data from last row
   const parseExcelFile = useCallback(
@@ -36,7 +37,7 @@ const ExcelUploader = ({ onDataExtracted, isLoading, setIsLoading }) => {
           }
 
           // Get the last row of data
-          const lastRow = jsonData[jsonData.length - 1];
+          const lastRow = jsonData[jsonData.length - row]; //change to change document
 
           // Map Excel columns to our invoice data structure
           // Mapping your actual column headers to invoice fields
@@ -44,8 +45,11 @@ const ExcelUploader = ({ onDataExtracted, isLoading, setIsLoading }) => {
             // Basic invoice info
             CHZP_Detection:
               formatDate(
-                lastRow["Date of detection of occupational disease"]
+                lastRow["Date of detection of occupational disease"],
               ) || "data missing",
+            CHZP_confirmation:
+              formatDate(lastRow["Date of confirmation of disease"]) ||
+              "missing data",
             CHZP_Location_line: lastRow["Working Line"] || "data missing",
             CHZP_Location_shop: lastRow["Department"] || "data missing",
             CHZP_Factor:
@@ -63,6 +67,10 @@ const ExcelUploader = ({ onDataExtracted, isLoading, setIsLoading }) => {
               lastRow["Date of birth (DD-MM-YYYY)"] || "Date is missing",
             clientSocNumber:
               lastRow["Birth number (0000000000)"] || "Birth number is missing",
+            clientTimeOfExposure:
+              lastRow[
+                "Time of Exposition to the harmful working factor (MM-YY)"
+              ] || "exposure is missing",
 
             // Company info (you can hardcode these)
             responsibilityName:
@@ -70,12 +78,7 @@ const ExcelUploader = ({ onDataExtracted, isLoading, setIsLoading }) => {
             companyAddress: "Your Company Address",
             companyPhone: "Your Phone Number",
             responsibilityEmail: lastRow["Email"] ?? "missing data",
-
-            // Calculations (you can set defaults or add to Excel)
           };
-
-          // Calculate totals
-
           console.log("Parsed invoice data:", CHZP_DATA);
           onDataExtracted(CHZP_DATA);
         } catch (err) {
@@ -93,7 +96,7 @@ const ExcelUploader = ({ onDataExtracted, isLoading, setIsLoading }) => {
 
       reader.readAsBinaryString(file);
     },
-    [onDataExtracted, setIsLoading]
+    [onDataExtracted, setIsLoading, row],
   );
 
   // Handle file drop
@@ -109,7 +112,7 @@ const ExcelUploader = ({ onDataExtracted, isLoading, setIsLoading }) => {
         parseExcelFile(file);
       }
     },
-    [parseExcelFile]
+    [parseExcelFile],
   );
 
   // Handle file input change
@@ -121,7 +124,7 @@ const ExcelUploader = ({ onDataExtracted, isLoading, setIsLoading }) => {
         parseExcelFile(file);
       }
     },
-    [parseExcelFile]
+    [parseExcelFile],
   );
 
   return (
@@ -139,9 +142,9 @@ const ExcelUploader = ({ onDataExtracted, isLoading, setIsLoading }) => {
         onDrop={handleDrop}
       >
         {isLoading ? (
-          <div className="py-4">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="text-gray-600 mt-2">Processing Excel file...</p>
+          <div>
+            <div></div>
+            <p>Processing Excel file...</p>
           </div>
         ) : (
           <>
@@ -179,9 +182,9 @@ const ExcelUploader = ({ onDataExtracted, isLoading, setIsLoading }) => {
 
       {/* Error Display */}
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-md p-4">
-          <div className="flex">
-            <div className="flex-shrink-0">
+        <div>
+          <div>
+            <div>
               <svg
                 className="h-5 w-5 text-red-400"
                 viewBox="0 0 20 20"
@@ -194,20 +197,27 @@ const ExcelUploader = ({ onDataExtracted, isLoading, setIsLoading }) => {
                 />
               </svg>
             </div>
-            <div className="ml-3">
-              <h3 className="text-sm font-medium text-red-800">Upload Error</h3>
-              <div className="mt-2 text-sm text-red-700">{error}</div>
+            <div>
+              <h3>Upload Error</h3>
+              <div>{error}</div>
             </div>
           </div>
         </div>
       )}
+      {/* increase row button */}
+
+      <button
+        className={style.rowButton}
+        type="button"
+        onClick={() => setRow((prev) => prev + 1)}
+      >
+        change row {row}
+      </button>
 
       {/* Instructions */}
       <div className={style.formatRequirements}>
-        <h4 className="text-sm font-medium text-blue-900 mb-2">
-          Excel File Format:
-        </h4>
-        <ul className="text-sm text-blue-800 space-y-1">
+        <h4>Excel File Format:</h4>
+        <ul>
           <li>Check template in the Publick folder</li>
           <li>
             The last row in your Excel sheet will be used for the document

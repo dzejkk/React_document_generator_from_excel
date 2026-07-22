@@ -32,8 +32,23 @@
   font-weight: 700;
   border-radius: var(--size-selector);
   border: none;
-  width: 10rem;
+  min-width: 16rem;
   font-size: 1rem;
+}
+
+.buttonTwo:hover {
+  background-color: var(--color-warning);
+  color: var(--color-warning-content);
+}
+
+.buttonDocument {
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.buttonDocument:hover {
+  background-color: rgba(0, 255, 255, 0.219);
 }
 
 .button:hover {

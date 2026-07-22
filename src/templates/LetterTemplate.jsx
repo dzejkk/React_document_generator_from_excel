@@ -218,7 +218,7 @@ const LetterTemplate = ({ data }) => {
           <Text>
             <Text style={styles.boldText}>{data.clientName || "N/A"}</Text>
             {`, dátum narodenia `}
-            <Text style={styles.boldText}>07. 04. 1988</Text>
+            <Text style={styles.boldText}>{data.clientDateOfBirth}</Text>
             {`, trvale bydlisko: `}
             <Text style={styles.boldText}>{data.clientAddress}</Text>
           </Text>
@@ -229,8 +229,8 @@ const LetterTemplate = ({ data }) => {
           <Text style={styles.signatureText}>{data.responsibilityName}</Text>
           <Text style={styles.signatureText}>
             {"Oddelenie BOZP a životného prostredia"}
-          </Text>
           <Text style={styles.signatureText}>{"Prílohy:"}</Text>
+          </Text>
         </View>
 
         {/* Attachments List */}

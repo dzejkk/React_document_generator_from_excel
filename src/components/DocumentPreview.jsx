@@ -4,6 +4,7 @@ import DocumentTemplate from "../templates/DocumentTemplate";
 import LetterTemplate from "../templates/LetterTemplate";
 import style from "./DocumentPreview.module.css";
 import { BatchDownloader } from "../utils/batchDownloader";
+import InformationAboutChzp from "../templates/InformationAboutChzp";
 
 const DocumentPreview = ({ data }) => {
   const [showPreview, setShowPreview] = useState(true);
@@ -20,11 +21,12 @@ const DocumentPreview = ({ data }) => {
   return (
     <div className={style.documentPreview}>
       <div className={style.buttonContainer}>
+        {/* downlaod all */}
         <button
           className={style.buttonTwo}
           onClick={() => BatchDownloader(data)}
         >
-          Download both files
+          Download all files
         </button>
         {/* Preview Toggle */}
         <button
@@ -35,7 +37,7 @@ const DocumentPreview = ({ data }) => {
         </button>
 
         {/* Download Buttons */}
-        <PDFDownloadLink
+        {/* <PDFDownloadLink
           document={<DocumentTemplate data={data} />}
           fileName={`health-report-${data.invoiceNumber || "draft"}.pdf`}
           className={`${style.link} bg-blue-600`}
@@ -53,33 +55,39 @@ const DocumentPreview = ({ data }) => {
           {({ loading }) =>
             loading ? "Generating Letter..." : "📄 Download Letter"
           }
-        </PDFDownloadLink>
+        </PDFDownloadLink> */}
       </div>
 
       {/* PDF Preview */}
       {showPreview && (
         <div className={style.pdfDocumentModal}>
           {/* Template Toggle Buttons */}
-          <div style={{ marginBottom: "10px", textAlign: "center" }}>
+          <div
+            style={{
+              marginBottom: "10px",
+              textAlign: "center",
+              display: "flex",
+              justifyContent: "center",
+              gap: "1rem",
+            }}
+          >
             <button
               onClick={() => setActiveTemplate("health")}
-              className={`px-4 py-2 mr-2 rounded ${
-                activeTemplate === "health"
-                  ? "bg-blue-600 text-white"
-                  : "bg-gray-200 text-gray-700"
-              }`}
+              className={style.buttonDocument}
             >
               📋 Health Report Preview
             </button>
             <button
               onClick={() => setActiveTemplate("letter")}
-              className={`px-4 py-2 rounded ${
-                activeTemplate === "letter"
-                  ? "bg-green-600 text-white"
-                  : "bg-gray-200 text-gray-700"
-              }`}
+              className={style.buttonDocument}
             >
               📄 Letter Preview
+            </button>
+            <button
+              onClick={() => setActiveTemplate("Information")}
+              className={style.buttonDocument}
+            >
+              📄 Information Preview
             </button>
           </div>
 
@@ -87,11 +95,10 @@ const DocumentPreview = ({ data }) => {
           <div className={style.pdfContent} style={{ height: "1024px" }}>
             {/* To force a re-render, add a key prop to the PDFViewer that changes when activeTemplate changes.*/}
             <PDFViewer key={activeTemplate} width="100%" height="100%">
-              {" "}
-              {activeTemplate === "health" ? (
-                <DocumentTemplate data={data} />
-              ) : (
-                <LetterTemplate data={data} />
+              {activeTemplate === "health" && <DocumentTemplate data={data} />}
+              {activeTemplate === "letter" && <LetterTemplate data={data} />}
+              {activeTemplate === "Information" && (
+                <InformationAboutChzp data={data} />
               )}
             </PDFViewer>
           </div>

@@ -428,7 +428,7 @@ const DocumentTemplate = ({ data }) => {
         <Spacer />
         <Spacer />
         <View style={styles.signature}>
-          <Text style={styles.signatureHeading}>Ing. Andrea Hánová</Text>
+          <Text style={styles.signatureHeading}>Ing. Andrea Hánova</Text>
           <Spacer />
           <Text>
             ....................................................................
